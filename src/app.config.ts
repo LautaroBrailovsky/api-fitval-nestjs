@@ -12,6 +12,12 @@ export function configureApp(app: INestApplication) {
   // Todas las rutas empiezan por /api
   app.setGlobalPrefix('api');
 
+  // CORS: qué webs pueden llamar a la API desde el navegador.
+  // En Render, CORS_ORIGIN es la dirección de Netlify. Se pueden poner varias con comas
+  app.enableCors({
+    origin: (process.env.CORS_ORIGIN ?? 'http://localhost:5173').split(','),
+  });
+
   // Versiones en la URL: /api/v1/..., /api/v2/...
   app.enableVersioning({
     type: VersioningType.URI, // la versión va en la URL
